@@ -1,0 +1,18 @@
+name = "keyhaven-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Local development works with zero Cloudflare account:
+#   npx wrangler d1 migrations apply keyhaven-db --local
+#   npx wrangler dev --local
+# For deployment, create the D1 database (free tier) and paste its id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "keyhaven-db"
+database_id = "af09d3cc-4fb1-43c7-8e21-f1a5a929f31e"
+migrations_dir = "../migrations"
+
+JWT_SECRET = "dev-only-change-me-in-production"
+# JWT_SECRET is a Worker secret in production (wrangler secret put JWT_SECRET).
+# Local dev: copy .dev.vars.example to .dev.vars.
